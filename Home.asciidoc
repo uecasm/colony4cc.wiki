@@ -159,6 +159,7 @@ Tries to get a list of resources associated with the current build-in-progress a
 |===
 
 The item status can be one of:
+
 * `DONT_HAVE` = the builder doesn't have any of this item.
 * `HAVE_ENOUGH` = the builder has enough items to get started (usually just 1) but will run out before finishing.
 * `NEED_MORE` = the builder doesn't have enough to continue.
