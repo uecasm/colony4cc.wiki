@@ -1,0 +1,199 @@
+MineColonies for ComputerCraft (or colony4cc) is a Minecraft mod that provides an integration between the MineColonies and ComputerCraft mods, allowing you to read various bits of information about your colony.  This can be used for status displays and automation, among other things.
+
+# Getting Started
+
+Simply download and install the mod, just like any other mod.
+
+You'll now be able to craft the new _Colony Peripheral_ block.  Place it down in the world anywhere inside your colony borders, and then place a computer or turtle either immediately next to it or connected to it via a Wired Modem network.
+
+If the computer was already running, then reboot it (hold down Ctrl+R) after placing the peripheral block.
+
+# The API
+
+The `colony` API is available automatically provided that the Colony Peripheral was attached to the computer when it last booted.  You don't need to wrap it.
+
+Almost all API methods will return either a single value on success, or two values on failure -- the first is `nil` and the second is a string with a human-readable error message.  You can ignore the second return value if you wish, but it may be useful to log it to help track down problems.
+
+### `colony.isValid()`
+
+Checks whether the Colony Peripheral has been placed inside a valid colony.  All other APIs will return `nil` if outside of a colony.
+
+* **Returns**: _boolean_ true if inside a valid colony; false otherwise.
+* **Since**: 1.0.0
+
+### `colony.isWithin(pos)`
+
+Checks whether the given block coordinates are inside of this colony.  Note that entire chunks are either inside or outside the colony, so you only need to check one position in each chunk.
+
+|===
+| `pos` | Required | _table_ | `{ x = X, y = Y, z = Z }` block coordinates.
+|===
+
+* **Returns**: _boolean_ true if the position is inside the colony; false otherwise.
+* **Since**: 1.0.0
+
+### `colony.getInfo()`
+
+Returns basic information about the whole colony.
+
+* **Returns**: _table_ Colony information:
+* **Since**: 1.0.0
+
+|===
+| `id` | _number_ | 1.0.0 | Colony id (can be used for commands).
+| `name` | _string_ | 1.0.0 | Colony name.
+| `style` | _string_ | 1.0.0 | Colony style.
+| `active` | _boolean_ | 1.0.0 | true if colony is currently active (owning players are online and inside the colony).
+| `location` | _table_ | 1.0.0 | dimension and coordinates of the center of the colony.
+| `happiness` | _number_ | 1.0.0 | Overall happiness of the colony's citizens.
+| `mourning` | _boolean_ | 1.0.0 | true if the colony is not working due to a recent death.
+| `raid` | _boolean_ | 1.0.0 | true if the colony is currently under attack by a raid.
+| `citizens` | _number_ | 1.0.0 | The current number of citizens.  This can be higher than the below.
+| `maxCitizens` | _number_ | 1.0.0 | The max number of citizens that can be properly housed.
+|===
+
+### `colony.getBuildings()`
+
+Returns information about all the buildings in the colony.
+
+* **Returns**: _table_ An array of buildings, each one:
+* **Since**: 1.0.0
+
+|===
+| `location` | _table_ | 1.0.0 | Coordinates of the building hut.
+| `type` | _string_ | 1.0.0 | The building type.
+| `style` | _string_ | 1.0.0 | The building style.
+| `level` | _number_ | 1.0.0 | The current building level.
+| `maxLevel` | _number_ | 1.0.0 | The maximum building level.
+| `name` | _string_ | 1.0.0 | The custom building name, if set; an empty string by default.
+| `built` | _boolean_ | 1.0.0 | true if the building is currently built (not deconstructed or unbuilt).
+| `wip` | _boolean_ | 1.0.0 | true if there's some kind of build in progress (build, upgrade, repair, deconstruct).
+| `priority` | _number_ | 1.0.0 | The pickup priority for the couriers.
+| `footprint` | _table_ | 1.0.0 | Footprint information (see below).
+| `citizens` | _table_ | 1.0.0 | An array with the `id` and `name` of each citizen assigned to this building.
+| `storageBlocks` | _number_ | 1.0.0 | The number of storage blocks registered in this building.
+| `storageSlots` | _number_ | 1.0.0 | The total number of storage slots in this building.
+| `guarded` | _boolean_ | 1.0.0 | true if the building is close enough to a guard tower.
+|===
+
+Footprint information:
+|===
+| `corner1` | _table_ | 1.0.0 | Coordinates of one corner of the building.
+| `corner2` | _table_ | 1.0.0 | Coordinates of the opposite corner of the building.
+| `rotation` | _number_ | 1.0.0 | Rotation of the schematic.
+| `mirror` | _boolean_ | 1.0.0 | true if the schematic has been mirrored.
+|===
+
+### `colony.getCitizens()`
+
+Returns information about all the citizens in the colony.
+
+* **Returns**: _table_ An array of citizens, each one:
+* **Since**: 1.0.0
+
+|===
+| `id` | _number_ | 1.0.0 | Id of the citizen, can be used in commands.
+| `name` | _string_ | 1.0.0 | Name of the citizen.
+| `location` | _table_ | 1.0.0 | The citizen's last known coordinates.
+| `bed` | _table_ | 1.0.0 | The coordinates of the citizen's bed (if they have one).
+| `job` | _string_ | 1.0.0 | The citizen's job (if they have one).
+| `home` | _table_ | 1.0.0 | The citizen's home (`location`, `type`, and `level`).
+| `work` | _table_ | 1.0.0 | The citizen's workplace (`location`, `type`, and `level`).
+| `status` | _string_ | 1.0.0 | What they are currently doing.
+| `age` | _string_ | 1.0.0 | Either `adult` or `child`.
+| `sex` | _string_ | 1.0.0 | Either `male` or `female`.
+| `saturation` | _number_ | 1.0.0 | The citizen's saturation level (how not-hungry they are).
+| `happiness` | _number_ | 1.0.0 | The citizen's overall happiness.
+| `skills` | _table_ | 1.0.0 | The citizen's skills: `{ NAME = { level = LEVEL, xp = XP }, ... }`
+|===
+
+### `colony.getWorkOrders()`
+
+Returns an array of all currently active work orders (build requests).
+
+* **Returns**: _table_ An array of work orders, each one:
+* **Since**: 1.0.0
+
+(Note: different types of work order may have different data; this is just an example.)
+
+|===
+| `id` | _number_ | 1.0.0 | The order id.
+| `type` | _string_ | 1.0.0 | The type of order, e.g. `building`, `removal`
+| `level` | _number_ | 1.0.0 | The current building level (0 if not yet built).
+| `upgrade` | _string_ | 1.0.0 | The building being built.
+| `upgradeLevel` | _string_ | 1.0.0 | The target level.
+| `claimedByBuilding` | _table_ | 1.0.0 | Coordinates of the builder's hut responsible for building this order (if any).
+| `building` | _table_ | 1.0.0 | Coordinates of the building being built.
+| `structureName` | _string_ | 1.0.0 | The full schematic name.
+|===
+
+### `colony.getWorkOrderResources(id)`
+
+Tries to get a list of resources associated with the given work order id.  Note that this is similar to the resource scroll display, and so depending on the current state of the build progress it may appear entirely blank.
+
+|===
+| `id` | Required | _number_ | The id of a current work order.
+|===
+
+* **Returns**: _table_ A list of resources required by the work order.
+* **Since**: 1.0.0
+
+(See below for the returned data.)
+
+### `colony.getBuilderResources(pos)`
+
+Tries to get a list of resources associated with the current build-in-progress at the builder's hut at the specified coordinates.  As above, sometimes this may return an empty list until the build gets underway.
+
+|===
+| `pos` | Required | _table_ | `{ x = X, y = Y, z = Z }` coordinates of builder hut.
+|===
+
+* **Returns**: _table_ A list of resources required by the work order.
+* **Since**: 1.0.0
+
+|===
+| `item` | _table_ | 1.0.0 | The item required; contains `name` and `displayName`, along with `count` of items required in total.
+| `available` | _number_ | 1.0.0 | How many items the builder already has (in their hut or inventory).
+| `delivering` | _number_ | 1.0.0 | How many items are being delivered from the warehouse.
+| `status` | _string_ | 1.0.0 | The status of the item.
+|===
+
+The item status can be one of:
+* `DONT_HAVE` = the builder doesn't have any of this item.
+* `HAVE_ENOUGH` = the builder has enough items to get started (usually just 1) but will run out before finishing.
+* `NEED_MORE` = the builder doesn't have enough to continue.
+* `IN_DELIVERY` = the builder is waiting for a delivery of items.
+* `NOT_NEEDED` = the builder has enough items to complete the build.
+
+### `colony.getRequests()`
+
+Returns the current player-resolved delivery requests.  Note that this does not include other kinds of requests (e.g. courier pickup), nor requests that are already being satisfied elsewhere in the system.  It's mostly equivalent to the Clipboard.
+
+* **Returns**: _table_ A list of outstanding requests.
+* **Since**: 1.0.0
+
+|===
+| `state` | _string_ | 1.0.0 | The current state of the request, typically `IN_PROGRESS`.
+| `count` | _number_ | 1.0.0 | The maximum number of items requested.
+| `minCount` | _number_ | 1.0.0 | The minimum number of items that a courier will grab (but not sufficient to complete the whole request).
+| `items` | _table_ | 1.0.0 | A list of example items; each one is a potential item that can satisfy the request, but some other items not listed may also be acceptable too.
+| `target` | _string_ | 1.0.0 | The name of the citizen or building who placed the request.
+|===
+
+### `colony.getResearch()`
+
+Returns the complete research tree, along with the colony's current research status.
+
+* **Returns**: _table_ A table of research.
+* **Since**: 1.0.0
+
+Directly returned is a table with a key for each research branch; the value is an array of level 1 research topics as below:
+
+|===
+| `id` | _string_ | 1.0.0 | The id of the research topic.
+| `name` | _string_ | 1.0.0 | The name of the research topic.
+| `effect` | _string_ | 1.0.0 | The effect gained by completing this research.
+| `status` | _string_ | 1.0.0 | `NOT_STARTED`, `IN_PROGRESS`, `FINISHED`
+| `children` | _table_ | 1.0.0 | An array of the child research topics (those in the next level below this one).
+|===
+
