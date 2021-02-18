@@ -8,6 +8,12 @@ You'll now be able to craft the new _Colony Peripheral_ block.  Place it down in
 
 If the computer was already running, then reboot it (hold down Ctrl+R) after placing the peripheral block.
 
+# Colony in your Pocket
+
+Alternatively, you can craft/equip the _Colony Peripheral_ onto a Pocket Computer.  This gives you access to the colony API whenever you're within the borders of any colony where you have the "Access GUI" permission (typically Friend or above).
+
+For even more flexibility, you can craft a _Colony Peripheral_ together with a Wireless Modem.  This can't be placed as a computer peripheral, but you can equip it to a Pocket Computer, and it gives you the benefits of both upgrades.  This lets you use the colony API along with the rednet/gps/http APIs or anything else that requires a wireless link.  And all in the palms of your hands.
+
 # The API
 
 The `colony` API is available automatically provided that the Colony Peripheral was attached to the computer when it last booted.  You don't need to wrap it.
@@ -174,6 +180,8 @@ Returns the current player-resolved delivery requests.  Note that this does not 
 * **Since**: 1.0.0
 
 |===
+| `name` | _string_ | 1.1.0 | A short name describing the request (typically the item and count).
+| `desc` | _string_ | 1.1.0 | A longer description of the request (but usually identical to the name).
 | `state` | _string_ | 1.0.0 | The current state of the request, typically `IN_PROGRESS`.
 | `count` | _number_ | 1.0.0 | The maximum number of items requested.
 | `minCount` | _number_ | 1.0.0 | The minimum number of items that a courier will grab (but not sufficient to complete the whole request).
