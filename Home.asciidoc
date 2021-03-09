@@ -201,7 +201,8 @@ Directly returned is a table with a key for each research branch; the value is a
 |===
 | `id` | _string_ | 1.0.0 | The id of the research topic.
 | `name` | _string_ | 1.0.0 | The name of the research topic.
-| `effect` | _string_ | 1.0.0 | The effect gained by completing this research.
+| `effect` | _string_ | 1.0.0-1.1.0 | The effect gained by completing this research.
+| `effects` | _table_ | 1.2.0 | The list of effects (strings) gained by completing this research.
 | `status` | _string_ | 1.0.0 | `NOT_STARTED`, `IN_PROGRESS`, `FINISHED`
 | `children` | _table_ | 1.0.0 | An array of the child research topics (those in the next level below this one).
 |===
