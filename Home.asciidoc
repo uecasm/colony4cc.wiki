@@ -148,7 +148,7 @@ Tries to get a list of resources associated with the given work order id.  Note 
 
 ### `colony.getBuilderResources(pos)`
 
-Tries to get a list of resources associated with the current build-in-progress at the builder's hut at the specified coordinates.  As above, sometimes this may return an empty list until the build gets underway.
+Tries to get a list of resources associated with the current build-in-progress at the builder's hut at the specified coordinates.  As above, sometimes this may return an empty list until the build gets underway.  (From 1.2.1, you can also query a miner's hut; although they tend to have more basic requests.)
 
 |===
 | `pos` | Required | _table_ | `{ x = X, y = Y, z = Z }` coordinates of builder hut.
