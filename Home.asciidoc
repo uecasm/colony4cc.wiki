@@ -113,6 +113,26 @@ Returns information about all the citizens in the colony.
 | `skills` | _table_ | 1.0.0 | The citizen's skills: `{ NAME = { level = LEVEL, xp = XP }, ... }`
 |===
 
+### `colony.getVisitors()`
+
+Returns information about all the visitors in the colony.
+
+* **Returns**: _table_ An array of visitors, each one:
+* **Since**: 1.2.2
+
+|===
+| `id` | _number_ | 1.2.2 | Id of the visitor, can be used in commands.
+| `name` | _string_ | 1.2.2 | Name of the visitor.
+| `location` | _table_ | 1.2.2 | The visitor's last known coordinates.
+| `chair` | _table_ | 1.2.2 | The coordinates of the visitor's favourite chair in the tavern (if they have one).
+| `age` | _string_ | 1.2.2 | Either `adult` or `child`.
+| `sex` | _string_ | 1.2.2 | Either `male` or `female`.
+| `saturation` | _number_ | 1.2.2 | The visitor's saturation level (how not-hungry they are).
+| `happiness` | _number_ | 1.2.2 | The visitor's overall happiness.
+| `skills` | _table_ | 1.2.2 | The visitor's skills: `{ NAME = { level = LEVEL, xp = XP }, ... }`
+| `cost` | _table_ | 1.2.2 | The item and count required to recruit this visitor.
+|===
+
 ### `colony.getWorkOrders()`
 
 Returns an array of all currently active work orders (build requests).
