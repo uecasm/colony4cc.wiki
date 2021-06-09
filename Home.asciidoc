@@ -111,6 +111,10 @@ Returns information about all the citizens in the colony.
 | `saturation` | _number_ | 1.0.0 | The citizen's saturation level (how not-hungry they are).
 | `happiness` | _number_ | 1.0.0 | The citizen's overall happiness.
 | `skills` | _table_ | 1.0.0 | The citizen's skills: `{ NAME = { level = LEVEL, xp = XP }, ... }`
+| `health` | _number_ | 1.2.4 | The citizen's current health (if they're loaded).
+| `max_health` | _number_ | 1.2.4 | The citizen's maximum health (if they're loaded).
+| `armor` | _number_ | 1.2.4 | The citizen's current armor level (if they're loaded).
+| `toughness` | _number_ | 1.2.4 | The citizen's current armor toughness (if they're loaded).
 |===
 
 ### `colony.getVisitors()`
