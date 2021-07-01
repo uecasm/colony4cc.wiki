@@ -52,7 +52,7 @@ Returns basic information about the whole colony.
 | `active` | _boolean_ | 1.0.0 | true if colony is currently active (owning players are online and inside the colony).
 | `location` | _table_ | 1.0.0 | dimension and coordinates of the center of the colony.
 | `happiness` | _number_ | 1.0.0 | Overall happiness of the colony's citizens.
-| `mourning` | _boolean_ | 1.0.0 | true if the colony is not working due to a recent death.
+| `mourning` | _boolean_ | 1.0.0 - 1.2.3 | true if the colony is not working due to a recent death. (removed in 1.3.0 due to Minecolonies update)
 | `raid` | _boolean_ | 1.0.0 | true if the colony is currently under attack by a raid.
 | `citizens` | _number_ | 1.0.0 | The current number of citizens.  This can be higher than the below.
 | `maxCitizens` | _number_ | 1.0.0 | The max number of citizens that can be properly housed.
@@ -135,6 +135,36 @@ Returns information about all the visitors in the colony.
 | `happiness` | _number_ | 1.2.2 | The visitor's overall happiness.
 | `skills` | _table_ | 1.2.2 | The visitor's skills: `{ NAME = { level = LEVEL, xp = XP }, ... }`
 | `cost` | _table_ | 1.2.2 | The item and count required to recruit this visitor.
+|===
+
+### `colony.getPlayers()`
+
+Returns information about all the players in the colony.
+
+* **Returns**: _table_ A table consisting of:
+* **Since**: 1.3.0
+
+|===
+| `players` | _table_ | 1.3.0 | List of players
+| `ranks` | _table_ | 1.3.0 | List of ranks
+|===
+
+Players:
+
+|===
+| `name` | _string_ | 1.3.0 | Name of player
+| `rank` | _string_ | 1.3.0 | Rank of player
+| `present` | _boolean_ | 1.3.0 | True if they are currently inside the colony
+|===
+
+Players who haven't been explicitly assigned any rank will not have a `rank` value set, but are treated as equivalent to the neutral rank.
+
+Ranks:
+
+|===
+| `name` | _string_ | 1.3.0 | Name of rank
+| `hostile` | _boolean_ | 1.3.0 | True if this rank is considered hostile to the colony
+| `permissions` | _table_ | 1.3.0 | List of permissions granted to this rank
 |===
 
 ### `colony.getWorkOrders()`
