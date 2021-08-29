@@ -324,5 +324,7 @@ The three hologram keys can be set to one of the following values:
 
 Each additional hologram selected will require an extra RGB Charge.  (Removing all holograms is free.)  Holograms will remain visible for a maximum of 2 minutes, refreshed whenever the method is called (at additional fuel charge).  You don't get fuel refunds if you call the method before time is up, and the time is not extended longer than two minutes.
 
+More than one building can be displaying holograms at the same time.  Calling the method again on the same building will replace or clear the holograms shown by that building.
+
 * **Returns**: _boolean_ True, if successful.  Otherwise null plus an error as usual.
 * **Since**: 1.4.0
