@@ -317,11 +317,12 @@ The options table can contain (omit a key entirely when not desired):
 |===
 
 The three hologram keys can be set to one of the following values:
+
 * Omitted entirely: this hologram will not be shown (or is removed if already shown).
 * `"frame"`: shown as a wireframe only.
 * Any other value: shown as a full coloured box.
 
-Each additional hologram selected will require an extra RGB Charge.  (Removing all holograms is free.)  Holograms will remain visible for a maximum of 2 minutes, refreshed whenever the method is called (at additional fuel charge).  You don't get fuel refunds if you call the method too often.
+Each additional hologram selected will require an extra RGB Charge.  (Removing all holograms is free.)  Holograms will remain visible for a maximum of 2 minutes, refreshed whenever the method is called (at additional fuel charge).  You don't get fuel refunds if you call the method before time is up, and the time is not extended longer than two minutes.
 
 * **Returns**: _boolean_ True, if successful.  Otherwise null plus an error as usual.
 * **Since**: 1.4.0
