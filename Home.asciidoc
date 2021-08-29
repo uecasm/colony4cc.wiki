@@ -14,11 +14,32 @@ Alternatively, you can craft/equip the _Colony Peripheral_ onto a Pocket Compute
 
 For even more flexibility, you can craft a _Colony Peripheral_ together with a Wireless Modem.  This can't be placed as a computer peripheral, but you can equip it to a Pocket Computer, and it gives you the benefits of both upgrades.  This lets you use the colony API along with the rednet/gps/http APIs or anything else that requires a wireless link.  And all in the palms of your hands.
 
+# How fuel items work
+
+Certain APIs cause something to actually happen in your colony (rather than just providing information), and for balance reasons these will require "fuel" to operate.  Each such method will specify when it requires fuel and what item that it requires as fuel.
+
+When using a Pocket Computer, you must be holding the computer and the fuel item must be present in your inventory at the time of the call.  (If you're in creative mode, then by default the Pocket Computer won't consume fuel, although that can be changed in the server configuration.)
+
+When using a regular computer and peripheral, the fuel item must be present in an inventory on one side of the peripheral block (by default, above, but this can be changed via a method parameter).  There's no creative-mode discount for these, since computers run separately from players.
+
+There are research options in the MineColonies University (Technology branch) that can make fuel items cheaper to craft or remove the cost entirely.  The cost can also be made cheaper (or more expensive) in the server configuration.
+
 # The API
 
 The `colony` API is available automatically provided that the Colony Peripheral was attached to the computer when it last booted.  You don't need to wrap it.
 
 Almost all API methods will return either a single value on success, or two values on failure -- the first is `nil` and the second is a string with a human-readable error message.  You can ignore the second return value if you wish, but it may be useful to log it to help track down problems.
+
+## Direction values
+
+For the APIs that accept a _direction_ parameter, the following values are supported:
+
+* _string_: one of `"down"`/`"up"`/`"north"`/`"south"`/`"west"`/`"east"`
+* _number_: 0-5, where 0 is `"down"`
+
+If the direction is not specified, then `"up"` is the default.
+
+(Note that the relative-to-computer/turtle directions left/right/front/back/top/bottom are not supported, since the peripheral block doesn't face any particular direction.)
 
 ### `colony.isValid()`
 
@@ -32,7 +53,7 @@ Checks whether the Colony Peripheral has been placed inside a valid colony.  All
 Checks whether the given block coordinates are inside of this colony.  Note that entire chunks are either inside or outside the colony, so you only need to check one position in each chunk.
 
 |===
-| `pos` | Required | _table_ | `{ x = X, y = Y, z = Z }` block coordinates.
+| `pos` | Required | _table_ | `{ x = X, y = Y, z = Z }` block coordinates (use `vector.new`).
 |===
 
 * **Returns**: _boolean_ true if the position is inside the colony; false otherwise.
@@ -72,6 +93,7 @@ Returns information about all the buildings in the colony.
 | `level` | _number_ | 1.0.0 | The current building level.
 | `maxLevel` | _number_ | 1.0.0 | The maximum building level.
 | `name` | _string_ | 1.0.0 | The custom building name, if set; an empty string by default.
+| `claimRadius` | _number_ | 1.4.0 | The number of chunks around this building that will be claimed for the colony.
 | `built` | _boolean_ | 1.0.0 | true if the building is currently built (not deconstructed or unbuilt).
 | `wip` | _boolean_ | 1.0.0 | true if there's some kind of build in progress (build, upgrade, repair, deconstruct).
 | `priority` | _number_ | 1.0.0 | The pickup priority for the couriers.
@@ -205,7 +227,7 @@ Tries to get a list of resources associated with the given work order id.  Note 
 Tries to get a list of resources associated with the current build-in-progress at the builder's hut at the specified coordinates.  As above, sometimes this may return an empty list until the build gets underway.  (From 1.2.1, you can also query a miner's hut; although they tend to have more basic requests.)
 
 |===
-| `pos` | Required | _table_ | `{ x = X, y = Y, z = Z }` coordinates of builder hut.
+| `pos` | Required | _table_ | `{ x = X, y = Y, z = Z }` coordinates of builder hut (use `vector.new`).
 |===
 
 * **Returns**: _table_ A list of resources required by the work order.
@@ -261,3 +283,45 @@ Directly returned is a table with a key for each research branch; the value is a
 | `children` | _table_ | 1.0.0 | An array of the child research topics (those in the next level below this one).
 |===
 
+### `colony.highlightWorker(id, [dir])`
+
+Highlights (so you can see through walls) and gives a small speed boost to a specific worker, similar to the Worker-Where-Are-You? scroll crafted by the Enchanter.  Requires one such scroll as fuel (see above).
+
+|===
+| `id` | Required | _number_ | The id of the worker to highlight.
+| `dir` | Optional | _Direction_ | For a non-pocket peripheral, look in this direction for an inventory containing fuel.
+|===
+
+* **Returns**: _boolean_ True, if successful.  Otherwise null plus an error as usual.
+* **Since**: 1.4.0
+
+### `colony.highlightBuilding(pos, [options], [dir])`
+
+Highlights a building by drawing a holographic box around it (see below).  Requires one or more RGB Charge as fuel (see above).
+
+Note that there is no standard recipe for RGB Charges -- they can only be crafted by a MineColonies Blacksmith (or later a Mechanic).
+
+|===
+| `pos` | Required | _table_ | `{ x = X, y = Y, z = Z }` coordinates of hut (use `vector.new`).
+| `options` | Optional | _table_ | List of drawing options (see below).
+| `dir` | Optional | _direction_ | For a non-pocket peripheral, look in this direction for an inventory containing fuel.
+|===
+
+The options table can contain (omit a key entirely when not desired):
+
+|===
+| `hut` | _hologram_ | A red box around the hut block itself, visible through walls.
+| `footprint` | _hologram_ | A blue box around the building's blueprint footprint.
+| `claim` | _hologram_ | A green box around the building's chunk claim area (or the area that guard buildings are guarding).
+| `player` | _string_ | If omitted, all players currently logged in can see the holograms.  Set to a specific player name to only show them to that player.
+|===
+
+The three hologram keys can be set to one of the following values:
+* Omitted entirely: this hologram will not be shown (or is removed if already shown).
+* `"frame"`: shown as a wireframe only.
+* Any other value: shown as a full coloured box.
+
+Each additional hologram selected will require an extra RGB Charge.  (Removing all holograms is free.)  Holograms will remain visible for a maximum of 2 minutes, refreshed whenever the method is called (at additional fuel charge).  You don't get fuel refunds if you call the method too often.
+
+* **Returns**: _boolean_ True, if successful.  Otherwise null plus an error as usual.
+* **Since**: 1.4.0
