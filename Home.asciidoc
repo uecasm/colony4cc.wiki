@@ -30,6 +30,15 @@ The `colony` API is available automatically provided that the Colony Peripheral 
 
 Almost all API methods will return either a single value on success, or two values on failure -- the first is `nil` and the second is a string with a human-readable error message.  You can ignore the second return value if you wish, but it may be useful to log it to help track down problems.
 
+## Position values
+
+For the APIs that accept a _position_ parameter, you can supply it in one of the following formats:
+
+* Table: `{ x = X, y = Y, z = Z }`
+* Vector: `vector.new(X, Y, Z)`
+
+When a _position_ is returned, you can access the `.x/y/z` directly.  The returned value is always a simple table, but you can use `vector.new` to convert it to a [Vector](https://tweaked.cc/module/vector.html) if desired.
+
 ## Direction values
 
 For the APIs that accept a _direction_ parameter, the following values are supported:
@@ -53,7 +62,7 @@ Checks whether the Colony Peripheral has been placed inside a valid colony.  All
 Checks whether the given block coordinates are inside of this colony.  Note that entire chunks are either inside or outside the colony, so you only need to check one position in each chunk.
 
 |===
-| `pos` | Required | _table_ | `{ x = X, y = Y, z = Z }` block coordinates (use `vector.new`).
+| `pos` | Required | _Position_ | block coordinates.
 |===
 
 * **Returns**: _boolean_ true if the position is inside the colony; false otherwise.
@@ -97,7 +106,7 @@ Returns information about all the buildings in the colony.
 * **Since**: 1.0.0
 
 |===
-| `location` | _table_ | 1.0.0 | Coordinates of the building hut.
+| `location` | _Position_ | 1.0.0 | Coordinates of the building hut.
 | `type` | _string_ | 1.0.0 | The building type.
 | `style` | _string_ | 1.0.0 | The building style.
 | `level` | _number_ | 1.0.0 | The current building level.
@@ -117,8 +126,8 @@ Returns information about all the buildings in the colony.
 
 Footprint information:
 |===
-| `corner1` | _table_ | 1.0.0 | Coordinates of one corner of the building.
-| `corner2` | _table_ | 1.0.0 | Coordinates of the opposite corner of the building.
+| `corner1` | _Position_ | 1.0.0 | Coordinates of one corner of the building.
+| `corner2` | _Position_ | 1.0.0 | Coordinates of the opposite corner of the building.
 | `rotation` | _number_ | 1.0.0 | Rotation of the schematic.
 | `mirror` | _boolean_ | 1.0.0 | true if the schematic has been mirrored.
 |===
@@ -135,8 +144,8 @@ Returns information about all the citizens in the colony.
 |===
 | `id` | _number_ | 1.0.0 | Id of the citizen, can be used in commands.
 | `name` | _string_ | 1.0.0 | Name of the citizen.
-| `location` | _table_ | 1.0.0 | The citizen's last known coordinates.
-| `bed` | _table_ | 1.0.0 | The coordinates of the citizen's bed (if they have one).
+| `location` | _Position_ | 1.0.0 | The citizen's last known coordinates.
+| `bed` | _Position_ | 1.0.0 | The coordinates of the citizen's bed (if they have one).
 | `job` | _string_ | 1.0.0 | The citizen's job (if they have one).
 | `home` | _table_ | 1.0.0 | The citizen's home (`location`, `type`, and `level`).
 | `work` | _table_ | 1.0.0 | The citizen's workplace (`location`, `type`, and `level`).
@@ -162,7 +171,7 @@ Returns information about all the visitors in the colony.
 |===
 | `id` | _number_ | 1.2.2 | Id of the visitor, can be used in commands.
 | `name` | _string_ | 1.2.2 | Name of the visitor.
-| `location` | _table_ | 1.2.2 | The visitor's last known coordinates.
+| `location` | _Position_ | 1.2.2 | The visitor's last known coordinates.
 | `chair` | _table_ | 1.2.2 | The coordinates of the visitor's favourite chair in the tavern (if they have one).
 | `age` | _string_ | 1.2.2 | Either `adult` or `child`.
 | `sex` | _string_ | 1.2.2 | Either `male` or `female`.
@@ -217,9 +226,13 @@ Returns an array of all currently active work orders (build requests).
 | `level` | _number_ | 1.0.0 | The current building level (0 if not yet built).
 | `upgrade` | _string_ | 1.0.0 | The building being built.
 | `upgradeLevel` | _string_ | 1.0.0 | The target level.
-| `claimedByBuilding` | _table_ | 1.0.0 | Coordinates of the builder's hut responsible for building this order (if any).
-| `building` | _table_ | 1.0.0 | Coordinates of the building being built.
+| `claimedByBuilding` | _Position_ | 1.0.0 | Coordinates of the builder's hut responsible for building this order (if any).
+| `building` | _Position_ | 1.0.0 | Coordinates of the building being built.
 | `structureName` | _string_ | 1.0.0 | The full schematic name.
+| `structurePack` | _string_ | 2.6.6 / 2.8.1 | The style pack.
+| `structurePath` | _string_ | 2.6.6 / 2.8.1 | The path within the style pack.
+| `stage` | _string_ | 2.6.6 / 2.8.1 | The current building step.
+| `footprint` | _table_ | 2.6.6 / 2.8.1 | The building footprint (`corner1`, `corner2`, `rotation`, `mirror`).
 |===
 
 ### `colony.getWorkOrderResources(id)`
@@ -240,7 +253,7 @@ Tries to get a list of resources associated with the given work order id.  Note 
 Tries to get a list of resources associated with the current build-in-progress at the builder's hut at the specified coordinates.  As above, sometimes this may return an empty list until the build gets underway.  (From 1.2.1, you can also query a miner's hut; although they tend to have more basic requests.)
 
 |===
-| `pos` | Required | _table_ | `{ x = X, y = Y, z = Z }` coordinates of builder hut (use `vector.new`).
+| `pos` | Required | _Position_ | coordinates of builder hut.
 |===
 
 * **Returns**: _table_ A list of resources required by the work order.
@@ -315,7 +328,7 @@ Highlights a building by drawing a holographic box around it (see below).  Requi
 Note that there is no standard recipe for RGB Charges -- they can only be crafted by a MineColonies Blacksmith (or later a Mechanic).
 
 |===
-| `pos` | Required | _table_ | `{ x = X, y = Y, z = Z }` coordinates of hut (use `vector.new`).
+| `pos` | Required | _Position_ | coordinates of hut.
 | `options` | Optional | _table_ | List of drawing options (see below).
 | `dir` | Optional | _direction_ | For a non-pocket peripheral, look in this direction for an inventory containing fuel.
 |===
