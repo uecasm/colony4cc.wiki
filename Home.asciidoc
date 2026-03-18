@@ -37,7 +37,7 @@ For the APIs that accept a _position_ parameter, you can supply it in one of the
 * Table: `{ x = X, y = Y, z = Z }`
 * Vector: `vector.new(X, Y, Z)`
 
-When a _position_ is returned, you can access the `.x/y/z` directly.  The returned value is always a simple table, but you can use `vector.new` to convert it to a [Vector](https://tweaked.cc/module/vector.html) if desired.
+When a _position_ is returned, you can access the `.x/y/z` directly.  The returned value is always a simple table, but you can use `vector.new` to convert it to a https://tweaked.cc/module/vector.html[Vector] if desired.
 
 ## Direction values
 
