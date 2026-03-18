@@ -77,7 +77,17 @@ Returns basic information about the whole colony.
 | `raid` | _boolean_ | 1.0.0 | true if the colony is currently under attack by a raid.
 | `citizens` | _number_ | 1.0.0 | The current number of citizens.  This can be higher than the below.
 | `maxCitizens` | _number_ | 1.0.0 | The max number of citizens that can be properly housed.
+| `stats` | _table_ | 2.6.7 / 2.8.2 | Colony-wide statistics.
 |===
+
+Statistics information:
+|===
+| `total` | _table_ | 2.6.7 / 2.8.2 | Total stats for the colony lifetime.
+| `today` | _table_ | 2.6.7 / 2.8.2 | Stats since the start of the current day.
+| `yesterday` | _table_ | 2.6.7 / 2.8.2 | Stats for the whole of the previous day.
+|===
+
+Each statistic is a `name = count` pair; the best way to figure out which stats exist and what they're called is to query them yourself.  Note that zero stats might be listed at 0 or might be missing entirely.
 
 ### `colony.getBuildings()`
 
@@ -102,6 +112,7 @@ Returns information about all the buildings in the colony.
 | `storageBlocks` | _number_ | 1.0.0 | The number of storage blocks registered in this building.
 | `storageSlots` | _number_ | 1.0.0 | The total number of storage slots in this building.
 | `guarded` | _boolean_ | 1.0.0 | true if the building is close enough to a guard tower.
+| `stats` | _table_ | 2.6.7 / 2.8.2 | Building-specific statistics.
 |===
 
 Footprint information:
@@ -111,6 +122,8 @@ Footprint information:
 | `rotation` | _number_ | 1.0.0 | Rotation of the schematic.
 | `mirror` | _boolean_ | 1.0.0 | true if the schematic has been mirrored.
 |===
+
+The `stats` are formatted the same as for `getInfo()` but might be missing entirely for buildings that don't record any stats.
 
 ### `colony.getCitizens()`
 
